@@ -16,6 +16,8 @@ app.use(express.static("public"))
 
 
 // custom middlewares
+app.use(errorHandler)
+
 // routes
 app.use("/api",userRouter)
 
