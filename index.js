@@ -3,7 +3,8 @@ import cors from "cors"
 import dotenv from "dotenv"
 import db from "./src/dbConfig/dbconf.js"
 import userRouter from "./src/routes/userRoutes.js"
-
+import errorHandler from "./src/middlewares/errorHandler.js"
+import createUserTable from "./src/data/usersTable.js"
 dotenv.config({path:".env"})
 
 const app = express()
@@ -12,6 +13,7 @@ const port = process.env.PORT || 3001;
 // middlewares
 app.use(cors())
 app.use(express.json({limit:"20kb"}))
+app.use(express.urlencoded({ extended: true }));
 app.use(express.static("public"))
 
 
@@ -20,6 +22,8 @@ app.use(errorHandler)
 
 // routes
 app.use("/api",userRouter)
+
+
 
 // db connection
 // app.get("/",async(req,res)=>{
@@ -38,7 +42,8 @@ app.get("/", async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 });
-
+// create table before starting server
+createUserTable();
 
  // listen to server
 app.listen(port,()=>{

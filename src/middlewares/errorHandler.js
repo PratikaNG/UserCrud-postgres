@@ -6,3 +6,5 @@ const errorHandler = (req,res,err,next) =>{
     error:err.message
    })
 }
+
+export default errorHandler
